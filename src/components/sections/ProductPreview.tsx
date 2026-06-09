@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  MapPin, DollarSign, Star, CheckCircle2, ChevronLeft, ChevronRight,
-  Search, Bell, User, Building2, HardHat, Truck, Home, Clock, Filter,
-  BarChart2, ThumbsUp, Package, ArrowUpRight, ShieldCheck
+  MapPin, DollarSign, Star, CheckCircle2, ChevronLeft,
+  Search, Bell, User, Building2, HardHat, Truck, Home, Filter,
+  BarChart2, Package, ShieldCheck
 } from "lucide-react";
 
 const tabs = [

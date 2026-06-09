@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import {
-  CheckCircle2, Star, ShieldCheck, Clock, Users, TrendingUp, Award, Zap
+  Star, ShieldCheck, Clock, Users, TrendingUp, Award, Zap
 } from "lucide-react";
 
 const advantages = [
