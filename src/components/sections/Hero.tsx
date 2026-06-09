@@ -92,9 +92,9 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="relative h-[320px] sm:h-[400px] md:h-[480px] order-2 w-full flex items-center justify-center overflow-visible"
+            className="relative h-[380px] sm:h-[420px] md:h-[480px] order-2 w-full flex items-center justify-center overflow-visible"
           >
-            <div className="absolute flex items-center justify-center w-full h-full scale-[0.6] sm:scale-75 md:scale-100 origin-center">
+            <div className="absolute flex items-center justify-center w-full h-full scale-[0.8] sm:scale-[0.85] md:scale-100 origin-center">
 
               {/* SVG Connection Lines */}
               <svg viewBox="0 0 500 480" className="absolute inset-0 w-full h-full" style={{ zIndex: 0 }}>
