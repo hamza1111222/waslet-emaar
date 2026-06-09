@@ -20,7 +20,7 @@ export function Hero() {
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
           {/* ── Right: Text Content ── */}
-          <div className="flex flex-col items-start text-right order-2 lg:order-1">
+          <div className="order-1 flex flex-col items-center lg:items-start text-center lg:text-right">
 
             {/* Badge */}
             <motion.div
@@ -92,7 +92,7 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="relative h-[320px] sm:h-[400px] md:h-[480px] order-1 lg:order-2 w-full flex items-center justify-center overflow-visible"
+            className="relative h-[320px] sm:h-[400px] md:h-[480px] order-2 w-full flex items-center justify-center overflow-visible"
           >
             <div className="absolute flex items-center justify-center w-full h-full scale-[0.6] sm:scale-75 md:scale-100 origin-center">
 
