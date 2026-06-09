@@ -185,7 +185,7 @@ function Node({
 
   return (
     <motion.div
-      className={`absolute z-30 flex flex-col items-center gap-2 ${className}`}
+      className={`absolute flex flex-col items-center gap-2 ${className} ${isOpen ? "z-[60]" : "z-30"}`}
       initial={{ opacity: 0, scale: 0 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5, delay: 0.6 + delay }}
@@ -225,7 +225,7 @@ function Node({
             animate={{ opacity: 1, scale: 1, x: tooltipAlign === "bottom" ? "-50%" : 0, y: tooltipAlign === "bottom" ? 0 : "-50%" }}
             exit={{ opacity: 0, scale: 0.88, x: tooltipAlign === "bottom" ? "-50%" : 0, y: tooltipAlign === "bottom" ? 16 : "-50%" }}
             transition={{ type: "spring", stiffness: 400, damping: 28 }}
-            className={`absolute ${tooltipAlign === "bottom" ? "top-[115%] left-1/2" : `top-1/2 ${tooltipAlign === "right" ? "left-[115%]" : "right-[115%]"}`} w-56 sm:w-64 p-4 bg-white/95 backdrop-blur-xl shadow-[0_16px_40px_-8px_rgba(0,0,0,0.12)] z-50 rounded-2xl border border-slate-100 pointer-events-none overflow-hidden`}
+            className={`absolute ${tooltipAlign === "bottom" ? "top-[115%] left-1/2" : `top-1/2 ${tooltipAlign === "right" ? "left-[115%]" : "right-[115%]"}`} w-48 sm:w-64 p-3 sm:p-4 bg-white/95 backdrop-blur-xl shadow-[0_16px_40px_-8px_rgba(0,0,0,0.12)] z-50 rounded-2xl border border-slate-100 pointer-events-none overflow-visible`}
           >
             <div className={`absolute ${tooltipAlign === "bottom" ? "top-0 left-0 right-0 h-1 bg-gradient-to-r" : `top-0 bottom-0 w-1 bg-gradient-to-b ${tooltipAlign === "right" ? "left-0" : "right-0"}`} from-accent to-secondary rounded-full`} />
             <p className={`text-xs font-semibold leading-relaxed text-slate-700 text-right ${tooltipAlign === "bottom" ? "px-2 pt-1" : tooltipAlign === "right" ? "pr-1 pl-3" : "pl-1 pr-3"} min-h-[40px]`}>
