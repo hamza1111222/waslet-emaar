@@ -25,7 +25,7 @@ export function Waitlist() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="bg-white border border-slate-200 p-8 sm:p-12 rounded-3xl shadow-xl shadow-slate-200/50"
+          className="bg-white border border-slate-200 p-6 sm:p-12 rounded-3xl shadow-xl shadow-slate-200/50"
         >
           <form className="grid gap-6">
             <div className="grid sm:grid-cols-2 gap-6">
@@ -60,11 +60,11 @@ export function Waitlist() {
 
             <div className="space-y-3">
               <label className="text-sm font-medium text-slate-700">طبيعة الحساب</label>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
                 {["مالك عقار", "مهندس", "مقاول", "مورد مواد", "ورشة", "شركة تنفيذ"].map((type, idx) => (
-                  <label key={idx} className="flex items-center gap-2 cursor-pointer p-3 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 transition-colors">
+                  <label key={idx} className="flex items-center gap-2 cursor-pointer p-2.5 sm:p-3 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 transition-colors">
                     <input type="radio" name="userType" className="text-accent focus:ring-accent border-slate-300" />
-                    <span className="text-sm text-slate-700">{type}</span>
+                    <span className="text-xs sm:text-sm text-slate-700">{type}</span>
                   </label>
                 ))}
               </div>

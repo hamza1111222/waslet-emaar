@@ -1,9 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { Menu, X } from "lucide-react";
 
 export function Navbar() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   return (
     <motion.header
       initial={{ y: -20, opacity: 0 }}
@@ -35,12 +38,39 @@ export function Navbar() {
           <a href="#services" className="text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 px-4 py-2 rounded-full transition-all">الخدمات</a>
         </nav>
 
-        <div className="flex items-center gap-4">
-          <Button asChild className="rounded-full shadow-lg hover:shadow-xl transition-all">
-            <a href="#waitlist">انضم إلى قائمة الانتظار</a>
+        <div className="flex items-center gap-2 sm:gap-4">
+          <Button asChild className="rounded-full shadow-lg hover:shadow-xl transition-all h-9 sm:h-10 px-4 sm:px-6 text-xs sm:text-sm">
+            <a href="#waitlist">سجل <span className="hidden sm:inline mr-1">الآن</span></a>
           </Button>
+
+          {/* Mobile Menu Toggle */}
+          <button 
+            className="md:hidden p-2 text-slate-600 hover:text-slate-900 focus:outline-none"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Menu Dropdown */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            className="md:hidden border-b bg-white overflow-hidden"
+          >
+            <div className="flex flex-col px-4 py-4 space-y-2">
+              <a href="#problem" onClick={() => setIsMobileMenuOpen(false)} className="text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 px-4 py-3 rounded-xl transition-all">المشكلة</a>
+              <a href="#solution" onClick={() => setIsMobileMenuOpen(false)} className="text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 px-4 py-3 rounded-xl transition-all">الحلول</a>
+              <a href="#how-it-works" onClick={() => setIsMobileMenuOpen(false)} className="text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 px-4 py-3 rounded-xl transition-all">كيف نعمل</a>
+              <a href="#services" onClick={() => setIsMobileMenuOpen(false)} className="text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 px-4 py-3 rounded-xl transition-all">الخدمات</a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.header>
   );
 }

@@ -38,7 +38,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-4xl font-bold tracking-tight text-primary sm:text-5xl xl:text-6xl mb-6 leading-[1.15]"
+              className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-bold tracking-tight text-primary mb-6 leading-[1.2] sm:leading-[1.15]"
             >
               كل ما تحتاجه{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-l from-accent to-blue-500">
@@ -92,9 +92,9 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="relative h-[420px] sm:h-[480px] order-1 lg:order-2"
+            className="relative h-[320px] sm:h-[400px] md:h-[480px] order-1 lg:order-2 w-full flex items-center justify-center overflow-visible"
           >
-            <div className="absolute inset-0 flex items-center justify-center">
+            <div className="absolute flex items-center justify-center w-full h-full scale-[0.6] sm:scale-75 md:scale-100 origin-center">
 
               {/* SVG Connection Lines */}
               <svg viewBox="0 0 500 480" className="absolute inset-0 w-full h-full" style={{ zIndex: 0 }}>

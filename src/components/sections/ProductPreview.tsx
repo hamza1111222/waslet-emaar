@@ -56,7 +56,7 @@ function PostProjectScreen() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="text-xs font-medium text-slate-500 mb-1.5 block">الميزانية التقريبية</label>
             <div className="flex items-center gap-2 border border-slate-200 rounded-xl px-3 py-2.5 bg-slate-50">
@@ -181,9 +181,10 @@ function CompareScreen() {
         ))}
       </div>
 
-      <div className="rounded-2xl border border-slate-100 overflow-hidden">
-        {rows.map((row, i) => (
-          <div key={i} className={`grid grid-cols-3 text-xs ${i % 2 === 0 ? "bg-slate-50" : "bg-white"}`}>
+      <div className="rounded-2xl border border-slate-100 overflow-x-auto">
+        <div className="min-w-[400px]">
+          {rows.map((row, i) => (
+            <div key={i} className={`grid grid-cols-3 text-xs ${i % 2 === 0 ? "bg-slate-50" : "bg-white"}`}>
             <div className="col-span-1 px-3 py-3 text-slate-500 font-medium border-l border-slate-100">{row.label}</div>
             {contractors.map((c, j) => (
               <div key={j} className={`px-3 py-3 font-semibold text-center ${j === 0 ? "text-blue-700" : "text-purple-700"} ${j === 0 ? "border-l border-slate-100" : ""}`}>
@@ -192,6 +193,7 @@ function CompareScreen() {
             ))}
           </div>
         ))}
+        </div>
       </div>
 
       <div className="mt-auto grid grid-cols-2 gap-3">
