@@ -176,9 +176,12 @@ export function TargetAudience() {
                     <motion.circle 
                       r="3" 
                       fill={aud.lineColor}
+                      // eslint-disable-next-line @typescript-eslint/no-explicit-any
                       initial={{ offsetDistance: "0%" } as any}
+                      // eslint-disable-next-line @typescript-eslint/no-explicit-any
                       animate={{ offsetDistance: "100%" } as any}
                       transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
+                      // eslint-disable-next-line @typescript-eslint/no-explicit-any
                       style={{ offsetPath: `path('${aud.path}')` } as any}
                     />
                   )}
@@ -295,7 +298,7 @@ export function TargetAudience() {
 }
 
 // All cards now match exactly the screenshot: Border Right, Text Right, Icon Left.
-function AudienceCard({ title, desc, icon, color, lineColor, isActive, delay }: any) {
+function AudienceCard({ title, desc, icon, color, lineColor, isActive, delay }: { title: string; desc: string; icon: React.ReactNode; color: string; lineColor: string; isActive?: boolean; delay?: number }) {
   return (
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
@@ -336,7 +339,7 @@ function AudienceCard({ title, desc, icon, color, lineColor, isActive, delay }: 
   );
 }
 
-function AudienceCardMobile({ title, desc, icon, color, lineColor }: any) {
+function AudienceCardMobile({ title, desc, icon, color, lineColor }: { title: string; desc: string; icon: React.ReactNode; color: string; lineColor: string }) {
   return (
     <div 
       className="bg-white rounded-2xl shadow-sm p-5 flex justify-between items-center gap-4"
@@ -353,7 +356,7 @@ function AudienceCardMobile({ title, desc, icon, color, lineColor }: any) {
   );
 }
 
-function FeatureItem({ icon, title, desc }: any) {
+function FeatureItem({ icon, title, desc }: { icon: React.ReactNode; title: string; desc: string }) {
   return (
     <div className="flex flex-col items-center text-center px-4">
       <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center mb-3 transition-transform hover:scale-110 cursor-default">

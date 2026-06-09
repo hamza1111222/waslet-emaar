@@ -188,7 +188,7 @@ function CompareScreen() {
             <div className="col-span-1 px-3 py-3 text-slate-500 font-medium border-l border-slate-100">{row.label}</div>
             {contractors.map((c, j) => (
               <div key={j} className={`px-3 py-3 font-semibold text-center ${j === 0 ? "text-blue-700" : "text-purple-700"} ${j === 0 ? "border-l border-slate-100" : ""}`}>
-                {(c as any)[row.key]}{row.suffix}
+                {(c as Record<string, React.ReactNode>)[row.key]}{row.suffix}
               </div>
             ))}
           </div>
