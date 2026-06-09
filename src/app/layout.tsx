@@ -26,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl" className={`${ibmPlex.variable} ${tajawal.variable} scroll-smooth antialiased`}>
-      <body className="min-h-screen bg-background text-foreground font-sans flex flex-col">
+      <body className="min-h-screen bg-background text-foreground font-sans flex flex-col overflow-x-hidden">
         {children}
       </body>
     </html>
