@@ -25,8 +25,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ar" dir="rtl" className={`${ibmPlex.variable} ${tajawal.variable} scroll-smooth antialiased`}>
-      <body className="min-h-screen bg-background text-foreground font-sans flex flex-col overflow-x-hidden">
+    <html lang="ar" dir="rtl" className={`${ibmPlex.variable} ${tajawal.variable} scroll-smooth antialiased overflow-x-hidden w-full`}>
+      <body className="min-h-screen bg-background text-foreground font-sans flex flex-col overflow-x-hidden w-full">
         {children}
       </body>
     </html>
