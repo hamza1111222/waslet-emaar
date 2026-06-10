@@ -1,9 +1,55 @@
 "use client";
 
-import { motion } from "framer-motion";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { CheckCircle2, Loader2 } from "lucide-react";
 
 export function Waitlist() {
+  const [userType, setUserType] = useState<string>("مالك عقار");
+  const [isLoading, setIsLoading] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+
+  const getSpecializedQuestion = (type: string) => {
+    switch (type) {
+      case "مهندس": return "ما هو اختصاصك الدقيق؟ (مثال: مدني، معماري، كهرباء...)";
+      case "مقاول": return "ما هو مجال المقاولات الذي تعمل به؟ (مثال: عظم، تشطيب، تسليم مفتاح...)";
+      case "مورد مواد": return "ما هي المواد التي تقوم بتوريدها؟ (مثال: حديد، إسمنت، إكساء...)";
+      case "ورشة":
+      case "شركة تنفيذ": return "ما هو نوع الورشة أو الشركة؟ (مثال: نجارة، حدادة، ألمنيوم...)";
+      default: return null;
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsLoading(true);
+
+    const formData = new FormData(e.currentTarget);
+    const scriptUrl = process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL;
+
+    try {
+      if (scriptUrl) {
+        await fetch(scriptUrl, {
+          method: "POST",
+          body: formData,
+          mode: "no-cors", // Required for Google Apps Script webhooks
+        });
+      } else {
+        // Simulate delay if no URL is set
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+      }
+      setIsSuccess(true);
+      (e.target as HTMLFormElement).reset();
+      setTimeout(() => setIsSuccess(false), 5000);
+    } catch (error) {
+      console.error("Error submitting form", error);
+      alert("حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <section id="waitlist" className="py-24 bg-white text-slate-900 relative overflow-hidden">
       {/* Ambient Glows */}
@@ -27,21 +73,40 @@ export function Waitlist() {
           transition={{ duration: 0.6 }}
           className="bg-white border border-slate-200 p-6 sm:p-12 rounded-3xl shadow-xl shadow-slate-200/50"
         >
-          <form className="grid gap-6">
-            <div className="grid sm:grid-cols-2 gap-6">
+          {isSuccess ? (
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="flex flex-col items-center justify-center py-12 text-center"
+            >
+              <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mb-4">
+                <CheckCircle2 className="w-8 h-8 text-green-600" />
+              </div>
+              <h3 className="text-2xl font-bold text-slate-900 mb-2">تم التسجيل بنجاح!</h3>
+              <p className="text-slate-500 max-w-md">
+                شكراً لانضمامك لقائمة الانتظار. سنتواصل معك قريباً جداً لإعلامك فور إطلاق المنصة.
+              </p>
+            </motion.div>
+          ) : (
+            <form onSubmit={handleSubmit} className="grid gap-6">
+              <div className="grid sm:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <label className="text-sm font-medium text-slate-700">الاسم الكامل</label>
                 <input 
                   type="text" 
+                  name="name"
+                  required
                   placeholder="محمد أحمد" 
                   className="w-full h-12 px-4 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent transition-all"
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-700">رقم الهاتف</label>
+                <label className="text-sm font-medium text-slate-700">رقم الهاتف *</label>
                 <input 
                   type="tel" 
-                  placeholder="+966 5X XXX XXXX" 
+                  name="phone"
+                  required
+                  placeholder="09X XXX XXXX" 
                   className="w-full h-12 px-4 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent transition-all text-left dir-ltr"
                   dir="ltr"
                 />
@@ -52,7 +117,8 @@ export function Waitlist() {
               <label className="text-sm font-medium text-slate-700">البريد الإلكتروني</label>
               <input 
                 type="email" 
-                placeholder="example@domain.com" 
+                name="email"
+                placeholder="example@domain.com (اختياري)" 
                 className="w-full h-12 px-4 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent transition-all text-left dir-ltr"
                 dir="ltr"
               />
@@ -62,18 +128,58 @@ export function Waitlist() {
               <label className="text-sm font-medium text-slate-700">طبيعة الحساب</label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
                 {["مالك عقار", "مهندس", "مقاول", "مورد مواد", "ورشة", "شركة تنفيذ"].map((type, idx) => (
-                  <label key={idx} className="flex items-center gap-2 cursor-pointer p-2.5 sm:p-3 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 transition-colors">
-                    <input type="radio" name="userType" className="text-accent focus:ring-accent border-slate-300" />
+                  <label key={idx} className={`flex items-center gap-2 cursor-pointer p-2.5 sm:p-3 rounded-lg border transition-colors ${userType === type ? 'border-accent bg-accent/5' : 'border-slate-200 bg-slate-50 hover:bg-slate-100'}`}>
+                    <input 
+                      type="radio" 
+                      name="userType" 
+                      value={type}
+                      checked={userType === type}
+                      onChange={(e) => setUserType(e.target.value)}
+                      className="text-accent focus:ring-accent border-slate-300" 
+                    />
                     <span className="text-xs sm:text-sm text-slate-700">{type}</span>
                   </label>
                 ))}
               </div>
             </div>
 
-            <Button size="lg" className="w-full h-14 mt-4 text-lg bg-accent hover:bg-accent/90 text-white shadow-lg shadow-accent/20">
-              انضم الآن
+            <AnimatePresence>
+              {getSpecializedQuestion(userType) && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  className="space-y-2 overflow-hidden"
+                >
+                  <label className="text-sm font-medium text-slate-700">{getSpecializedQuestion(userType)} *</label>
+                  <input 
+                    type="text" 
+                    name="specialization"
+                    required
+                    placeholder="اكتب إجابتك هنا..." 
+                    className="w-full h-12 px-4 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent transition-all"
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <Button 
+              type="submit" 
+              size="lg" 
+              disabled={isLoading}
+              className="w-full h-14 mt-4 text-lg bg-accent hover:bg-accent/90 text-white shadow-lg shadow-accent/20"
+            >
+              {isLoading ? (
+                <>
+                  <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                  جاري الإرسال...
+                </>
+              ) : (
+                "انضم الآن"
+              )}
             </Button>
           </form>
+          )}
         </motion.div>
       </div>
     </section>
