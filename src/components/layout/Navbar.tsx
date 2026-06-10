@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import Image from "next/image";
 
 export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -15,20 +16,17 @@ export function Navbar() {
       className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md"
     >
       <div className="container flex h-16 items-center justify-between">
-        <div className="flex items-center gap-2" dir="ltr">
-          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0">
-            <rect x="4" y="8" width="8" height="20" rx="2" fill="#0F172A"/>
-            <rect x="14" y="14" width="8" height="14" rx="2" fill="#2563EB"/>
-            <rect x="24" y="8" width="4" height="20" rx="1" fill="#F59E0B"/>
-          </svg>
-          <div className="flex flex-col justify-center">
-            <span className="text-[1.1rem] font-extrabold tracking-tight text-primary leading-none">
-              وصلة إعمار
-            </span>
-            <span className="text-[0.6rem] font-medium text-slate-500 mt-1 leading-none">
-              منصة واحدة تربط الجميع
-            </span>
-          </div>
+        <div className="flex items-center">
+          <a href="#">
+            <Image 
+              src="/logo.png" 
+              alt="وصلة إعمار" 
+              width={120} 
+              height={120} 
+              className="h-12 sm:h-14 w-auto object-contain drop-shadow-sm" 
+              priority 
+            />
+          </a>
         </div>
         
         <nav className="hidden md:flex items-center gap-1">

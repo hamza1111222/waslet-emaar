@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Building2, HardHat, Hammer, Truck, Home } from "lucide-react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 
 export function Hero() {
@@ -147,11 +148,9 @@ export function Hero() {
                 animate={{ y: [-4, 4, -4] }}
                 transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
               >
-                <svg width="44" height="44" viewBox="0 0 32 32" fill="none">
-                  <rect x="4" y="8" width="8" height="20" rx="2" fill="#0F172A" />
-                  <rect x="14" y="14" width="8" height="14" rx="2" fill="#2563EB" />
-                  <rect x="24" y="8" width="4" height="20" rx="1" fill="#F59E0B" />
-                </svg>
+                <div className="relative w-12 h-12 sm:w-16 sm:h-16">
+                  <Image src="/logo.png" alt="وصلة إعمار" fill className="object-contain" priority />
+                </div>
               </motion.div>
 
               {/* Peripheral Nodes */}

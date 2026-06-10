@@ -1,4 +1,5 @@
 import { MessageCircle, Share2, Globe, Hash, Mail, Phone, MapPin } from "lucide-react";
+import Image from "next/image";
 
 export function Footer() {
   return (
@@ -6,20 +7,14 @@ export function Footer() {
       <div className="container">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div className="col-span-1 md:col-span-2">
-            <div className="flex items-center gap-2 mb-6" dir="ltr">
-              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0">
-                <rect x="4" y="8" width="8" height="20" rx="2" fill="#ffffff"/>
-                <rect x="14" y="14" width="8" height="14" rx="2" fill="#2563EB"/>
-                <rect x="24" y="8" width="4" height="20" rx="1" fill="#F59E0B"/>
-              </svg>
-              <div className="flex flex-col justify-center">
-                <span className="text-[1.1rem] font-extrabold tracking-tight text-white leading-none">
-                  وصلة إعمار
-                </span>
-                <span className="text-[0.6rem] font-medium tracking-wide text-slate-400 mt-1 leading-none">
-                  منصة واحدة تربط الجميع
-                </span>
-              </div>
+            <div className="flex items-center mb-6">
+              <Image 
+                src="/logo.png" 
+                alt="وصلة إعمار" 
+                width={160} 
+                height={160} 
+                className="h-16 sm:h-20 w-auto object-contain bg-white/5 rounded-xl p-2 backdrop-blur-sm" 
+              />
             </div>
             <p className="max-w-xs mb-6 leading-relaxed">
               المنصة الرقمية المتكاملة لقطاع البناء والتشييد، نربط جميع الأطراف لضمان تنفيذ المشاريع بأعلى جودة وموثوقية.
