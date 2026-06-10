@@ -15,16 +15,16 @@ const advantages = [
 ];
 
 const stats = [
-  { value: "+500", label: "مهني معتمد", color: "text-blue-600", bg: "bg-blue-50", border: "border-blue-100" },
-  { value: "4.8★", label: "متوسط التقييم", color: "text-amber-500", bg: "bg-amber-50", border: "border-amber-100" },
-  { value: "%94", label: "رضا العملاء", color: "text-green-600", bg: "bg-green-50", border: "border-green-100" },
-  { value: "+1200", label: "مشروع مكتمل", color: "text-purple-600", bg: "bg-purple-50", border: "border-purple-100" },
+  { value: "أمان", label: "تعاملات موثقة ومضمونة", color: "text-blue-600", bg: "bg-blue-50", border: "border-blue-100" },
+  { value: "جودة", label: "أعلى المعايير الهندسية", color: "text-amber-500", bg: "bg-amber-50", border: "border-amber-100" },
+  { value: "سرعة", label: "إنجاز العمل بالوقت المحدد", color: "text-green-600", bg: "bg-green-50", border: "border-green-100" },
+  { value: "توفير", label: "أسعار تنافسية ومدروسة", color: "text-purple-600", bg: "bg-purple-50", border: "border-purple-100" },
 ];
 
-const recentActivities = [
-  { avatar: "أ", name: "أحمد الكيلاني", action: "نشر مشروع بناء في عمّان", time: "منذ 3 دقائق", color: "bg-blue-500" },
-  { avatar: "س", name: "سامي الحراحشة", action: "قبل عرض سعر بـ 18,500 د.أ", time: "منذ 12 دقيقة", color: "bg-green-500" },
-  { avatar: "ر", name: "رنا العبادي", action: "أضافت تقييماً ⭐⭐⭐⭐⭐", time: "منذ 28 دقيقة", color: "bg-purple-500" },
+const upcomingFeatures = [
+  { icon: "📝", title: "طرح المشاريع للمناقصة", desc: "استقبل عروض الأسعار بسهولة", color: "bg-blue-100 text-blue-600" },
+  { icon: "🤝", title: "التعاقد الذكي والموثوق", desc: "ابنِ فريقك من أمهر المهنيين", color: "bg-green-100 text-green-600" },
+  { icon: "🚚", title: "توريد المواد بضغطة زر", desc: "توصيل مباشر لموقع مشروعك", color: "bg-purple-100 text-purple-600" },
 ];
 
 export function WhyChooseUs() {
@@ -108,24 +108,22 @@ export function WhyChooseUs() {
               className="rounded-2xl border border-slate-100 bg-white shadow-sm overflow-hidden"
             >
               <div className="px-5 py-4 border-b border-slate-50 flex items-center justify-between">
-                <span className="text-sm font-semibold text-slate-700">النشاط الأخير</span>
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                  <span className="text-xs text-green-600 font-medium">مباشر</span>
+                <span className="text-sm font-semibold text-slate-700">قريباً على المنصة</span>
+                <div className="flex items-center gap-1.5 bg-accent/10 px-2 py-1 rounded-full">
+                  <span className="text-[10px] text-accent font-bold">نسخة الإطلاق</span>
                 </div>
               </div>
 
               <div className="divide-y divide-slate-50">
-                {recentActivities.map((activity, i) => (
-                  <div key={i} className="px-5 py-3.5 flex items-center gap-3 hover:bg-slate-50/50 transition-colors">
-                    <div className={`w-8 h-8 rounded-full ${activity.color} text-white text-xs font-bold flex items-center justify-center flex-shrink-0`}>
-                      {activity.avatar}
+                {upcomingFeatures.map((feature, i) => (
+                  <div key={i} className="px-5 py-3.5 flex items-center gap-4 hover:bg-slate-50/50 transition-colors">
+                    <div className={`w-10 h-10 rounded-xl ${feature.color} text-lg flex items-center justify-center flex-shrink-0`}>
+                      {feature.icon}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <span className="text-xs font-semibold text-slate-700">{activity.name} </span>
-                      <span className="text-xs text-slate-500">{activity.action}</span>
+                      <div className="text-sm font-bold text-slate-800 mb-0.5">{feature.title}</div>
+                      <div className="text-xs text-slate-500">{feature.desc}</div>
                     </div>
-                    <span className="text-[10px] text-slate-400 flex-shrink-0">{activity.time}</span>
                   </div>
                 ))}
               </div>
