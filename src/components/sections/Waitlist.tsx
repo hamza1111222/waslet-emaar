@@ -26,7 +26,7 @@ export function Waitlist() {
     setIsLoading(true);
 
     const formData = new FormData(e.currentTarget);
-    const scriptUrl = process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL;
+    const scriptUrl = "https://script.google.com/macros/s/AKfycbwFkoR9y8hw5ujQZlhlQs1lkwiF1fQlXypSRq7NZlE_LpvM6-piLV-HLFJTdQ4-YOsOSw/exec";
 
     try {
       if (scriptUrl) {
