@@ -25,14 +25,22 @@ export function Waitlist() {
     e.preventDefault();
     setIsLoading(true);
 
-    const formData = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    
+    // تحويل البيانات إلى URLSearchParams ليفهمها Google Apps Script
+    const searchParams = new URLSearchParams();
+    formData.forEach((value, key) => {
+      searchParams.append(key, value.toString());
+    });
+
     const scriptUrl = "https://script.google.com/macros/s/AKfycbwFkoR9y8hw5ujQZlhlQs1lkwiF1fQlXypSRq7NZlE_LpvM6-piLV-HLFJTdQ4-YOsOSw/exec";
 
     try {
       if (scriptUrl) {
         await fetch(scriptUrl, {
           method: "POST",
-          body: formData,
+          body: searchParams,
           mode: "no-cors", // Required for Google Apps Script webhooks
         });
       } else {
