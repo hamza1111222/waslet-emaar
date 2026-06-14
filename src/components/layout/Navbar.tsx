@@ -61,10 +61,10 @@ export function Navbar() {
             className="md:hidden border-b bg-white overflow-hidden"
           >
             <div className="flex flex-col px-4 py-4 space-y-2">
-              <a href="#problem" onClick={() => setIsMobileMenuOpen(false)} className="text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 px-4 py-3 rounded-xl transition-all">المشكلة</a>
-              <a href="#solution" onClick={() => setIsMobileMenuOpen(false)} className="text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 px-4 py-3 rounded-xl transition-all">الحلول</a>
-              <a href="#how-it-works" onClick={() => setIsMobileMenuOpen(false)} className="text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 px-4 py-3 rounded-xl transition-all">كيف نعمل</a>
-              <a href="#services" onClick={() => setIsMobileMenuOpen(false)} className="text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 px-4 py-3 rounded-xl transition-all">الخدمات</a>
+              <a href="#problem" onClick={() => setTimeout(() => setIsMobileMenuOpen(false), 100)} className="text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 px-4 py-3 rounded-xl transition-all">المشكلة</a>
+              <a href="#solution" onClick={() => setTimeout(() => setIsMobileMenuOpen(false), 100)} className="text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 px-4 py-3 rounded-xl transition-all">الحلول</a>
+              <a href="#how-it-works" onClick={() => setTimeout(() => setIsMobileMenuOpen(false), 100)} className="text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 px-4 py-3 rounded-xl transition-all">كيف نعمل</a>
+              <a href="#services" onClick={() => setTimeout(() => setIsMobileMenuOpen(false), 100)} className="text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 px-4 py-3 rounded-xl transition-all">الخدمات</a>
             </div>
           </motion.div>
         )}
