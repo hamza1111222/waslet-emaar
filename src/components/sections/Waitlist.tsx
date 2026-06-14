@@ -34,7 +34,7 @@ export function Waitlist() {
       searchParams.append(key, value.toString());
     });
 
-    const scriptUrl = "https://script.google.com/macros/s/AKfycbwFkoR9y8hw5ujQZlhlQs1lkwiF1fQlXypSRq7NZlE_LpvM6-piLV-HLFJTdQ4-YOsOSw/exec";
+    const scriptUrl = "https://script.google.com/macros/s/AKfycbxqkA9DWMU17ljA8xlX8gPn2-EwALJl4V4Z-rNzIAdwQbyNvWMVFU-Rgm2nKersxNlYRQ/exec";
 
     try {
       if (scriptUrl) {
