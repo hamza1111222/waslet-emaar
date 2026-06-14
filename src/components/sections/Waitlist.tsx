@@ -33,6 +33,9 @@ export function Waitlist() {
     formData.forEach((value, key) => {
       searchParams.append(key, value.toString());
     });
+    
+    // إجبار إرسال نوع المستخدم من حالة React مباشرة لحل مشكلة اختفائه
+    searchParams.set("userType", userType);
 
     const scriptUrl = "https://script.google.com/macros/s/AKfycbyd4ZQotVoiHM8CDvbwlqjCaOVS6uPzKinQFqcBLqXHChYzsNfe8fjP7UeYRP2bJCGCnw/exec";
 
